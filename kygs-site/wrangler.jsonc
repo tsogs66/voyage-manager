@@ -1,0 +1,6 @@
+{
+  "name": "kygs",
+  "compatibility_date": "2025-01-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "kygs.tsogs.cloud", "custom_domain": true }]
+}
