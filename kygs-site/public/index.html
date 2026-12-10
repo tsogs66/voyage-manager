@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 16px}
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="Kygs logo"><span>KYGS Motorcycle</span></a>
-  <nav><a href="#about">About</a><a href="#offer">What we offer</a><a class="cta" href="#contact">Contact</a></nav>
+  <nav><a class="opt" href="#about">About</a><a href="products.html">Products &amp; Prices</a><a class="opt" href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 16px}
   <div class="tag">The one stop shop for your bike</div>
   <div class="btns">
     <a class="btn p" href="https://www.facebook.com/share/18n73vEsLc/" target="_blank" rel="noopener">Message us on Facebook</a>
-    <a class="btn s" href="#offer">See what we offer</a>
+    <a class="btn s" href="products.html">View Products &amp; Prices</a>
   </div>
 </div></div>
 
@@ -79,13 +79,14 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 16px}
 
 <section id="offer" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
   <h2>What we offer</h2>
-  <p class="lead">Browse our latest stock and photos on our Facebook page.</p>
+  <p class="lead">Browse our full price list, searchable by category. Latest stock and photos are on our Facebook page.</p>
   <div class="grid">
     <div class="card"><div class="ic">🔧</div><h3>Motorcycle Parts</h3><p>Brakes, suspension, filters, and more for your ride.</p></div>
     <div class="card"><div class="ic">🏁</div><h3>Performance Upgrades</h3><p>Exhausts, air filters, shocks and tuning parts.</p></div>
     <div class="card"><div class="ic">🏍️</div><h3>Accessories</h3><p>Style and protection to make your bike your own.</p></div>
     <div class="card"><div class="ic">🛠️</div><h3>Repair Shop</h3><p>Motorcycle repair and installation services.</p></div>
   </div>
+  <div class="btns" style="margin-top:28px"><a class="btn p" href="products.html">Browse all products &amp; prices</a></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
@@ -96,7 +97,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 16px}
   </div>
 </div></section>
 </main>
-<footer>© <span id="y"></span> Kygs Motorcycle Parts &amp; Accessories</footer>
+<footer>
+  <div><a href="products.html">Products &amp; Prices</a><a href="returns.html">Return, Refund &amp; Cancellation</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></div>
+  <p>© <span id="y"></span> Kygs Motorcycle Parts &amp; Accessories</p>
+</footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>

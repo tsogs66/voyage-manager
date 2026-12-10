@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products &amp; Prices — Kygs Motorcycle Parts &amp; Accessories</title>
+<meta name="description" content="Presyo ng mga produkto at serbisyo ng Kygs Motorcycle Parts & Accessories. Search by item or category.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="Kygs logo"><span>KYGS Motorcycle</span></a>
+  <nav><a class="opt" href="./">Home</a><a class="on" href="products.html">Products &amp; Prices</a><a class="opt" href="./#contact">Contact</a></nav>
+</div></header>
+
+<main class="page"><div class="wrap">
+  <h1>Products &amp; Prices</h1>
+  <p class="lead">Malinaw na presyo ng aming mga produkto at serbisyo. Mag-search o pumili ng category.</p>
+  <div class="note">Prices are in Philippine Peso (₱) per piece/unit, based on our <strong id="asof">April 2025</strong> price list, and may change without prior notice. Availability is not shown here — please message us on Facebook to confirm stock before visiting.</div>
+
+  <div class="tools">
+    <input id="q" class="search" type="search" placeholder="Search item or code… (e.g. brake pad, tire 80/90, ELE433)" autocomplete="off" aria-label="Search products">
+    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <div class="btns" style="margin-top:32px"><a class="btn p" href="https://www.facebook.com/share/18n73vEsLc/" target="_blank" rel="noopener">Ask about an item on Facebook</a></div>
+</div></main>
+
+<footer>
+  <div><a href="products.html">Products &amp; Prices</a><a href="returns.html">Return, Refund &amp; Cancellation</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></div>
+  <p>© <span id="y"></span> Kygs Motorcycle Parts &amp; Accessories</p>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAGE=50;
+let cats=[],data={},active='All',query='',limits={};
+
+function hl(text,terms){
+  let h=esc(text);
+  for(const t of terms){
+    if(!t)continue;
+    h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi'),'<mark>$1</mark>');
+  }
+  return h;
+}
+function render(){
+  const terms=query.toLowerCase().split(/\s+/).filter(Boolean);
+  const match=r=>terms.every(t=>(r.n+' '+(r.s||'')).toLowerCase().includes(t));
+  const show=active==='All'?cats:[active];
+  let total=0,html='';
+  for(const c of show){
+    const rows=data[c].filter(match);
+    if(!rows.length)continue;
+    total+=rows.length;
+    const lim=limits[c]||PAGE, vis=rows.slice(0,lim);
+    html+=`<section class="cat"><h2>${esc(c)} <small>${rows.length} item${rows.length>1?'s':''}</small></h2>
+    <table class="tbl"><thead><tr><th>Item</th><th class="code">Code</th><th class="price">Price</th></tr></thead><tbody>`+
+    vis.map(r=>`<tr><td>${hl(r.n,terms)}</td><td class="code">${r.s?hl(r.s,terms):''}</td><td class="price">${peso(r.p)}</td></tr>`).join('')+
+    `</tbody></table>`+(rows.length>lim?`<p class="more"><button class="btn s" data-more="${esc(c)}">Show more (${rows.length-lim} left)</button></p>`:'')+`</section>`;
+  }
+  $('list').innerHTML=html||'<p class="empty">Walang nahanap / No items found. Try another word or category, or ask us on Facebook.</p>';
+  $('count').textContent=total?`${total.toLocaleString()} result${total>1?'s':''}`:'';
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===active));
+}
+function chips(){
+  const all=cats.reduce((a,c)=>a+data[c].length,0);
+  $('chips').innerHTML=['All',...cats].map(c=>`<button class="chip" role="tab" data-c="${esc(c)}">${esc(c)}<small>${c==='All'?all:data[c].length}</small></button>`).join('');
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;active=b.dataset.c;limits={};render();scrollTo({top:0});});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const c=b.dataset.more;limits[c]=(limits[c]||PAGE)+(active==='All'?PAGE:200);render();});
+$('q').addEventListener('input',e=>{query=e.target.value.trim();limits={};render();});
+
+fetch('products.json').then(r=>r.json()).then(j=>{
+  for(const p of j.products)(data[p.c]=data[p.c]||[]).push(p);
+  cats=Object.keys(data).sort();
+  for(const c of cats)data[c].sort((a,b)=>a.n.localeCompare(b.n));
+  data['Services (Labor)']=j.services.map(s=>({n:s.n,s:'',p:s.p}));
+  cats.push('Services (Labor)');
+  chips();render();
+}).catch(()=>{$('list').innerHTML='<p class="empty">Could not load the price list. Please refresh or message us on Facebook.</p>'});
+</script>
+</body>
+</html>
